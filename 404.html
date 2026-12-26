@@ -1,5 +1,7 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><title>Opening…</title>
-<p style="font:18px sans-serif;margin:2em" id=m>Opening Google's answer about this work…</p>
-<script>(async()=>{const m=location.pathname.match(/\/s\/([0-9a-f]{12})/i);let q='artwork';
-try{if(m){const id=m[1].toLowerCase();const r=await fetch('/idx/'+id.slice(0,2)+'.json');if(r.ok){const j=await r.json();if(j[id])q=j[id];}}}catch(e){}
-location.replace('https://www.google.com/search?udm=50&q='+encodeURIComponent(q));})();</script>
+<p style="font:18px sans-serif;margin:2em">Opening…</p>
+<script>(async()=>{const m=location.pathname.match(/\/s\/([0-9a-f]{12})/i);let q='';
+if(m){const id=m[1].toLowerCase();
+ try{const r=await fetch('/s/'+id+'/',{method:'HEAD'});if(r.ok){location.replace('/s/'+id+'/');return;}}catch(e){}   // QR codes are upper case; the pages are lower case
+ try{const r=await fetch('/idx/'+id.slice(0,2)+'.json');if(r.ok){const j=await r.json();if(j[id])q=j[id];}}catch(e){}}
+location.replace(q?'https://www.google.com/search?q='+encodeURIComponent(q):'/');})();</script>
